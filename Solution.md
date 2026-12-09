@@ -190,7 +190,7 @@ In this technical challenge I will be ...
     | Minimum Go requirement | 1.18 | 1.26.0 |
     | Go compiler | 1.27.5 | 1.27.5 |
         
-      However, the dependency upgrades introduced new transitive dependencies. During the subsequent vulnerability scan, a new vulnerability (CVE-2026-40898 / GO-2026-5676) was identified in `github.com/quic-go/quic-go`.
+    However, the dependency upgrades introduced new transitive dependencies. During the subsequent vulnerability scan, a new vulnerability (CVE-2026-40898 / GO-2026-5676) was identified in `github.com/quic-go/quic-go`.
     
     A targeted upgrade from v0.59.0 to v0.59.1 was performed, followed by another build and vulnerability assessment.
     
