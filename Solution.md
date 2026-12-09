@@ -54,6 +54,13 @@ ENTRYPOINT ["/hello-server"]
 ```
 
 ```
+~/chainguard-technical-challenge/chainguard-technical-challenge 16:49 % curl localhost:8081
+Hello World!%                                                                                                                      ~/chainguard-technical-challenge/chainguard-technical-challenge 16:49 % curl localhost:8082
+Hello World!%                                                                                                                      ~/chainguard-technical-challenge/chainguard-technical-challenge 16:49 % curl localhost:8083
+Hello World!%
+```
+
+```
 docker images hello-server
 IMAGE                        ID             DISK USAGE   CONTENT SIZE   EXTRA
 hello-server:chainguard-v1   cfdea92e84e7       18.8MB         6.53MB
