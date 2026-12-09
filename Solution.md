@@ -472,15 +472,15 @@ In a production environment, I would also implement registry authentication, TLS
 
 
 
+---
 
-### Use of AI
+
+### Note on the usage of AI
 
 As part of this challenge, I used AI tools (chatGPT & Claude), to support my research, explore different technical approaches, troubleshoot issues and assist with documentation.
 
 I see AI as a valuable tool in modern Solutions Engineering, helping accelerate learning, problem-solving and technical validation. However, it does not replace the need to understand the underlying technologies, evaluate the results and make informed technical decisions.
 
-
----
 
 
 ---
