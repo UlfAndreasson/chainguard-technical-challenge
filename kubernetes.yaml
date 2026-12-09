@@ -1,0 +1,78 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hello-single
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hello-single
+  template:
+    metadata:
+      labels:
+        app: hello-single
+    spec:
+      containers:
+        - name: hello-server
+          image: localhost:5001/hello-server@sha256:c0f0f3f16fe25959f107dc8e49023610acea77e232437d9b96bbfc896581042f
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hello-single
+spec:
+  selector:
+    app: hello-single
+  ports:
+    - port: 8080
+      targetPort: 8080
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hello-multi
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hello-multi
+  template:
+    metadata:
+      labels:
+        app: hello-multi
+    spec:
+      containers:
+        - name: hello-server
+          image: localhost:5001/hello-server@sha256:597af020e490665a74275173e1acc04c6b89be6cc1a1676e36e05928277a0395
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65532
+            runAsGroup: 65532
+            allowPrivilegeEscalation: false
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hello-multi
+spec:
+  selector:
+    app: hello-multi
+  ports:
+    - port: 8080
+      targetPort: 8080
+  type: ClusterIP

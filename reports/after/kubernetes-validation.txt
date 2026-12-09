@@ -1,0 +1,35 @@
+ons  9 dec. 2026 23:12:27 CET
+NAME                       STATUS   ROLES           AGE   VERSION
+chainguard-control-plane   Ready    control-plane   10m   v1.37.0
+NAME           READY   UP-TO-DATE   AVAILABLE   AGE
+hello-multi    1/1     1            1           98s
+hello-single   1/1     1            1           98s
+NAME                            READY   STATUS    RESTARTS   AGE   IP           NODE                       NOMINATED NODE   READINESS GATES
+hello-multi-78765cc666-2q98v    1/1     Running   0          98s   10.244.0.5   chainguard-control-plane   <none>           <none>
+hello-single-5bcb64c769-qfw9d   1/1     Running   0          98s   10.244.0.6   chainguard-control-plane   <none>           <none>
+NAME           TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)    AGE
+hello-multi    ClusterIP   10.96.105.93   <none>        8080/TCP   98s
+hello-single   ClusterIP   10.96.76.16    <none>        8080/TCP   98s
+kubernetes     ClusterIP   10.96.0.1      <none>        443/TCP    10m
+deployment "hello-single" successfully rolled out
+deployment "hello-multi" successfully rolled out
+Single-stage validation
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100    12  100    12    0     0   1698      0 --:--:-- --:--:-- --:--:--  1714
+HTTP/1.1 200 OK
+Content-Type: text/plain; charset=utf-8
+Date: Wed, 09 Dec 2026 22:12:28 GMT
+Content-Length: 12
+
+Hello World!
+Multi-stage validation
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100    12  100    12    0     0   1801      0 --:--:-- --:--:-- --:--:--  2000
+HTTP/1.1 200 OK
+Content-Type: text/plain; charset=utf-8
+Date: Wed, 09 Dec 2026 22:12:28 GMT
+Content-Length: 12
+
+Hello World!
