@@ -301,6 +301,15 @@ In this technical challenge I will be ...
     
     Both Scratch and Chainguard achieve zero reported vulnerabilities within the scope of the scanners. However, Chainguard provides a maintained minimal runtime with only a small increase in image size compared to Scratch.
 
+    **Final vulnerability reports**
+
+    | Image | Docker Scout | Trivy |
+    |---|---|---|
+    | Single v3 | [Report](reports/after/single-scout-full-v3.md) | [Report](reports/after/single-trivy-full-v3.json) |
+    | Multi v3.1 | [Report](reports/after/multi-scout-full-v3.1.md) | [Report](reports/after/multi-trivy-full-v3.1.json) |
+    | Scratch v3 | [Report](reports/after/scratch-scout-full-v3.md) | [Report](reports/after/scratch-trivy-full-v3.json) |
+    | Chainguard v3 | [Report](reports/after/chainguard-scout-full-v3.md) | [Report](reports/after/chainguard-trivy-full-v3.json) |
+
 **4. Deployment**
 - Run as a standalone container
 - Validate deployment is functional
