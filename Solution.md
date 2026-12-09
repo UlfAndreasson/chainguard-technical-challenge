@@ -73,7 +73,7 @@ hello-server:chainguard-v1   cfdea92e84e7       18.8MB         6.53MB
 
   I used both Docker Scout as well as trivy to identify container and application vulnerabilities, complemented by Govulncheck to analyse Go specific vulnerabilities.
 
-  ### Vulnerability Assessment (Docker Scout) – Before Remediation
+  ### Vulnerability Assessment – Before Remediation
 
   | Severity | Single Scout | Single Trivy | Multi Scout | Multi Trivy |
   |---|---:|---:|---:|---:|
