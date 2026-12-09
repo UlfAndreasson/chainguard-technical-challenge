@@ -13,12 +13,6 @@ I choose to run Docker Desktop on/in my macbook
 I install golang:1-bookworm as the app is written in Go and has the following Debian 12 plus Go SDK, compiler, necessary build tools, system libraries and other tools for managing Go dependencies
 
 ### 3. Clone the Repository
-```bash
-git clone https://github.com/maligin/chainguard-technical-challenge
-cd chainguard-technical-challenge
-```
-
-Document your tool choices and reasoning.
 
 ---
 
@@ -45,7 +39,7 @@ COPY --from=builder /app/hello-server /hello-server
 USER 65532:65532
 EXPOSE 8080
 ENTRYPOINT ["/hello-server"]
-´´´
+```
 
 - Create a multi-stage Dockerfile
 
@@ -61,7 +55,7 @@ COPY --from=builder /app/hello-server /hello-server
 USER 65532:65532
 EXPOSE 8080
 ENTRYPOINT ["/hello-server"]
-´´´
+```
 
 **2. Security Analysis**
 - Scan both containers with a CVE scanner
