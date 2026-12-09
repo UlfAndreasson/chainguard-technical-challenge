@@ -120,14 +120,12 @@ In this technical challenge I will be ...
     | Content size | 375 MB | 34.6 MB | 90.8% |
     | Detected packages (Scout) | 306 | 143 | 53.3% |
     | **Docker Scout** | | | |
-  
     | Critical | 10 | 10 | 0.0% |
     | High | 54 | 35 | 35.2% |
     | Medium | 67 | 36 | 46.3% |
     | Low | 172 | 45 | 73.8% |
     | Unspecified | 12 | 1 | 91.7% |
     | **Total Scout findings** | **315** | **127** | **59.7%** |
-  
     | **Trivy** | | | |
     | Critical | 5 | 1 | 80.0% |
     | High | 267 | 56 | 79.0% |
@@ -135,7 +133,6 @@ In this technical challenge I will be ...
     | Low | 1,038 | 99 | 90.5% |
     | Unknown | 44 | 21 | 52.3% |
     | **Total Trivy findings** | **2,402** | **320** | **86.7%** |
-  
     | **Vulnerability origin (Trivy)** | | | |
     | OS findings | 2,337 | 255 | 89.1% |
     | Go findings | 65 | 65 | 0.0% |
