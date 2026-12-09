@@ -33,7 +33,8 @@ Work with the Go application located in the `/go` directory of this repository. 
 **1. Containerization**
 - Create a single-stage Dockerfile
 
-```FROM golang:1-bookworm AS builder
+```
+FROM golang:1-bookworm AS builder
 WORKDIR /app
 COPY go/go.mod go/go.sum ./
 RUN go mod download
@@ -47,7 +48,20 @@ ENTRYPOINT ["/hello-server"]
 ´´´
 
 - Create a multi-stage Dockerfile
-- Use any base image of your choice
+
+```
+FROM golang:1-bookworm AS builder
+WORKDIR /app
+COPY go/go.mod go/go.sum ./
+RUN go mod download
+COPY go/main.go ./
+RUN CGO_ENABLED=0 go build -o hello-server .
+FROM debian:bookworm-slim
+COPY --from=builder /app/hello-server /hello-server
+USER 65532:65532
+EXPOSE 8080
+ENTRYPOINT ["/hello-server"]
+´´´
 
 **2. Security Analysis**
 - Scan both containers with a CVE scanner
