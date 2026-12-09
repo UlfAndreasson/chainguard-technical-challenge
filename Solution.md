@@ -12,7 +12,7 @@ I choose to run Docker Desktop on/in my macbook
 
 ### 3. Install Container Engine
 
-I install golang:1-bookworm as the app is written in Go and has the following Debian 12 plus Go SDK, compiler, necessary build tools, system libraries and other tools for managing Go dependencies
+I install golang:1-bookworm as the app is written in Go and has the following Debian plus SDK, build tools, system libraries and other tools for managing Go dependencies
 
 ## Container Security Fundamentals
 
@@ -58,8 +58,6 @@ ENTRYPOINT ["/hello-server"]
 Hello World!
 ~/chainguard-technical-challenge/chainguard-technical-challenge 16:49 % curl localhost:8082
 Hello World!
-~/chainguard-technical-challenge/chainguard-technical-challenge 16:49 % curl localhost:8083
-Hello World!%
 ```
 
 ```
@@ -73,8 +71,7 @@ hello-server:chainguard-v1   cfdea92e84e7       18.8MB         6.53MB
 **2. Security Analysis**
 - Scan both containers with a CVE scanner
 
-  I used both docker scout cves as well as trivy to identify container and application vulnerabilities,
-  complemented by Govulncheck to analyse Go specific vulnerabilities.
+  I used both Docker Scout as well as trivy to identify container and application vulnerabilities, complemented by Govulncheck to analyse Go specific vulnerabilities.
 
   ### Vulnerability Assessment (Docker Scout) – Before Remediation
 
@@ -87,11 +84,11 @@ hello-server:chainguard-v1   cfdea92e84e7       18.8MB         6.53MB
   | Unspecified / Unknown | 12 | 44 | 1 | 21 |
   | **Total findings** | **315** | **2,402** | **127** | **320** |
 
-  Both scanners show a significant reduction in reported vulnerabilities when moving from a single-stage to a multi-stage build. This demonstrates that optimising the container build reduces the attack surface but does not address vulnerabilities within the application and its dependencies.
-  
   The differences between Docker Scout and Trivy also highlight the importance of understanding scanner coverage, vulnerability databases and severity classifications.
 
-    Trivy reports a reduction in OS-related findings from 2,337 to 255, while 65 Go-related findings remain unchanged.
+  Also, both scanners show a significant reduction in reported vulnerabilities when moving from a single-stage to a multi-stage build. This demonstrates that optimising the container build reduces the attack surface but does not necessarily address vulnerabilities per se.
+  
+  Trivy reports a reduction in OS-related findings from 2,337 to 255, while 65 Go-related findings remain unchanged.
 
 - Document all vulnerabilities found
 
