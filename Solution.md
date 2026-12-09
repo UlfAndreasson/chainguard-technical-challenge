@@ -221,9 +221,7 @@ In this technical challenge I will be ...
 
     - Update or optimize base images as needed
 
-      After addressing the application vulnerabilities, I focused on
-      reducing the remaining OS-related vulnerabilities.
-  
+      After addressing the application vulnerabilities, I focused on reducing the remaining OS-related vulnerabilities.
       I evaluated three different approaches:
   
       | Approach | Base image | Dockerfile |
@@ -309,6 +307,17 @@ In this technical challenge I will be ...
     | Multi v3.1 | [Report](reports/after/multi-scout-full-v3.1.md) | [Report](reports/after/multi-trivy-full-v3.1.json) |
     | Scratch v3 | [Report](reports/after/scratch-scout-full-v3.md) | [Report](reports/after/scratch-trivy-full-v3.json) |
     | Chainguard v3 | [Report](reports/after/chainguard-scout-full-v3.md) | [Report](reports/after/chainguard-trivy-full-v3.json) |
+
+    **Key findings and conclusions**
+    
+    - Multi-stage builds significantly reduce image size and the container attack surface.
+    - Application dependency remediation and OS remediation are separate but complementary activities.
+    - Dependency upgrades can introduce new vulnerabilities, requiring iterative scanning and remediation.
+    - Traditional OS patching is limited by the availability of upstream security fixes.
+    - Minimal runtime images reduce unnecessary dependencies and the associated maintenance effort.
+    - Chainguard provides a maintained minimal runtime with almost the same image size as Scratch.
+    
+    Zero reported vulnerabilities does not guarantee that an image is secure. Continuous scanning, regular rebuilding and secure deployment practices remain necessary.
 
 **4. Deployment**
 - Run as a standalone container
