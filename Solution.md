@@ -173,8 +173,33 @@ In this technical challenge I will be ...
     | Minimum Go requirement | 1.18 | 1.26.0 |
     | Go compiler | 1.27.5 | 1.27.5 |
         
-    All modules were successfully verified, and the application compiled without requiring any changes to `main.go`. The dependency upgrades also introduced new dependencies, which need to be evaluated during the next vulnerability scan.
-            
+    All modules were successfully verified, and the application compiled without requiring any changes to `main.go`. The dependency upgrades also introduced new transitive dependencies. And during the follwing scan we could see that one of these new vulnerability in a transitive dependency, `github.com/quic-go/quic-go`.
+    
+    A targeted upgrade from v0.59.0 to v0.59.1 was performed, followed by another build and vulnerability assessment.
+    
+    | Scanner / Metric | v1 | v2 | v2.1 |
+    |---|---:|---:|---:|
+    | Docker Scout – Single-stage | 65 | 1 | 0 |
+    | Docker Scout – Multi-stage | 65 | 1 | 0 |
+    | Trivy – Single-stage | 65 | 1 | 0 |
+    | Trivy – Multi-stage | 65 | 1 | 0 |
+    | Govulncheck – Reachable | 11 | 1 | 0 |
+    | Govulncheck – Other findings | 51 | 0 | 0 |
+    
+    All three scanners now report zero known application vulnerabilities within their respective scanning scope.
+    
+    This demonstrates the importance of iterative remediation and continuous vulnerability scanning, as dependency upgrades can introduce new vulnerabilities while resolving existing ones.
+    
+    No changes were made to the application source code or base image selections during this phase.
+    
+    **Final application vulnerability reports**
+    
+    - [Single-stage – Docker Scout](reports/after/single-scout-app-v2.1.md)
+    - [Multi-stage – Docker Scout](reports/after/multi-scout-app-v2.1.md)
+    - [Single-stage – Trivy](reports/after/single-trivy-app-v2.1.json)
+    - [Multi-stage – Trivy](reports/after/multi-trivy-app-v2.1.json)
+    - [Go Application – Govulncheck](reports/after/govulncheck-app-v2.1.txt)
+      
 - Update or optimize base images as needed
 - Rescan and document improvements
 
