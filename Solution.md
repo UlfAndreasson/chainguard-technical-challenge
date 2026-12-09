@@ -16,9 +16,7 @@ I install golang:1-bookworm as the app is written in Go and has the following De
 
 ## Container Security Fundamentals
 
-Work with the Go application located in the `/go` directory of this repository. See the [README.md](go/README.md) in that directory for build instructions.
-
-**Important**: The application dependencies contain known CVEs. After your initial build and scan, you will need to patch the Go application and its dependencies to eliminate these vulnerabilities.
+Working with the Go application located in the `/go` directory of this repository. 
 
 ### Requirements
 
