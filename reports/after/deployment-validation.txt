@@ -1,0 +1,54 @@
+ons  9 dec. 2026 22:36:30 CET
+CONTAINER ID   IMAGE                        COMMAND               CREATED              STATUS              PORTS                      NAMES
+8fd21bf277cb   hello-server:chainguard-v3   "/hello-server"       About a minute ago   Up 59 seconds       127.0.0.1:8094->8080/tcp   final-chainguard
+abf0e5a9d5bd   hello-server:scratch-v3      "/hello-server"       About a minute ago   Up About a minute   127.0.0.1:8093->8080/tcp   final-scratch
+fe8bfb9f87a1   hello-server:multi-v3.1      "/hello-server"       About a minute ago   Up About a minute   127.0.0.1:8092->8080/tcp   final-multi
+7ba9b1915e93   hello-server:single-v3       "/app/hello-server"   About a minute ago   Up About a minute   127.0.0.1:8091->8080/tcp   final-single
+
+Testing port 8091
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100    12  100    12    0     0   1302      0 --:--:-- --:--:-- --:--:--  1333
+HTTP/1.1 200 OK
+Content-Type: text/plain; charset=utf-8
+Date: Wed, 09 Dec 2026 21:36:31 GMT
+Content-Length: 12
+
+Hello World!
+
+Testing port 8092
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100    12  100    12    0     0   1357      0 --:--:-- --:--:-- --:--:--  1500
+HTTP/1.1 200 OK
+Content-Type: text/plain; charset=utf-8
+Date: Wed, 09 Dec 2026 21:36:31 GMT
+Content-Length: 12
+
+Hello World!
+
+Testing port 8093
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100    12  100    12    0     0   1582      0 --:--:-- --:--:-- --:--:--  1714
+HTTP/1.1 200 OK
+Content-Type: text/plain; charset=utf-8
+Date: Wed, 09 Dec 2026 21:36:31 GMT
+Content-Length: 12
+
+Hello World!
+
+Testing port 8094
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100    12  100    12    0     0   1033      0 --:--:-- --:--:-- --:--:--  1090
+HTTP/1.1 200 OK
+Content-Type: text/plain; charset=utf-8
+Date: Wed, 09 Dec 2026 21:36:31 GMT
+Content-Length: 12
+
+Hello World!
+/final-single | User:  | Status: running
+/final-multi | User: 65532:65532 | Status: running
+/final-scratch | User: 65532:65532 | Status: running
+/final-chainguard | User: 65532:65532 | Status: running
