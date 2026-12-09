@@ -8,155 +8,173 @@ In this technical challenge I will be ...
 
 ### 2. Spin up a Linux VM
 
-I choose to run on my macbook   
+  I choose to run on my macbook   
 
 ### 3. Install Container Engine
 
-I run Docker Desktop on/in my macbook   
+  I run Docker Desktop on/in my macbook   
 
 ## Container Security Fundamentals
 
-Working with the Go application located in the `/go` directory of this repository. 
+  Working with the Go application located in the `/go` directory of this repository. 
 
 ### Requirements
 
-I install golang:1-bookworm as the app is written in Go and has the following Debian plus SDK, build tools, system libraries and other tools for managing Go dependencies
+  I install golang:1-bookworm as the app is written in Go and has the following Debian plus SDK, build tools, system libraries and other tools for managing Go dependencies
 
 **1. Containerization**
 - Create a single-stage Dockerfile
 
-```
-FROM golang:1-bookworm AS builder
-WORKDIR /app
-COPY go/go.mod go/go.sum ./
-RUN go mod download
-COPY go/main.go ./
-RUN CGO_ENABLED=0 go build -o hello-server .
-FROM debian:bookworm-slim
-COPY --from=builder /app/hello-server /hello-server
-USER 65532:65532
-EXPOSE 8080
-ENTRYPOINT ["/hello-server"]
-```
+  ```
+  FROM golang:1-bookworm AS builder
+  WORKDIR /app
+  COPY go/go.mod go/go.sum ./
+  RUN go mod download
+  COPY go/main.go ./
+  RUN CGO_ENABLED=0 go build -o hello-server .
+  FROM debian:bookworm-slim
+  COPY --from=builder /app/hello-server /hello-server
+  USER 65532:65532
+  EXPOSE 8080
+  ENTRYPOINT ["/hello-server"]
+  ```
 
 - Create a multi-stage Dockerfile
 
-```
-FROM golang:1-bookworm AS builder
-WORKDIR /app
-COPY go/go.mod go/go.sum ./
-RUN go mod download
-COPY go/main.go ./
-RUN CGO_ENABLED=0 go build -o hello-server .
-FROM debian:bookworm-slim
-COPY --from=builder /app/hello-server /hello-server
-USER 65532:65532
-EXPOSE 8080
-ENTRYPOINT ["/hello-server"]
-```
+  ```
+  FROM golang:1-bookworm AS builder
+  WORKDIR /app
+  COPY go/go.mod go/go.sum ./
+  RUN go mod download
+  COPY go/main.go ./
+  RUN CGO_ENABLED=0 go build -o hello-server .
+  FROM debian:bookworm-slim
+  COPY --from=builder /app/hello-server /hello-server
+  USER 65532:65532
+  EXPOSE 8080
+  ENTRYPOINT ["/hello-server"]
+  ```
 
-```
-~/chainguard-technical-challenge/chainguard-technical-challenge 16:49 % curl localhost:8081
-Hello World!
-~/chainguard-technical-challenge/chainguard-technical-challenge 16:49 % curl localhost:8082
-Hello World!
-```
+  ```
+  ~/chainguard-technical-challenge/chainguard-technical-challenge 16:49 % curl localhost:8081
+  Hello World!
+  ~/chainguard-technical-challenge/chainguard-technical-challenge 16:49 % curl localhost:8082
+  Hello World!
+  ```
 
-```
-docker images hello-server
-IMAGE                        ID             DISK USAGE   CONTENT SIZE   EXTRA
-hello-server:single-v1       9dcdc95aa64c       1.63GB          375MB
-hello-server:multi-v1        88781fab8367        154MB         34.6MB
-hello-server:chainguard-v1   cfdea92e84e7       18.8MB         6.53MB
-```
+  ```
+  docker images hello-server
+  IMAGE                        ID             DISK USAGE   CONTENT SIZE   EXTRA
+  hello-server:single-v1       9dcdc95aa64c       1.63GB          375MB
+  hello-server:multi-v1        88781fab8367        154MB         34.6MB
+  hello-server:chainguard-v1   cfdea92e84e7       18.8MB         6.53MB
+  ```
 
 **2. Security Analysis**
 - Scan both containers with a CVE scanner
 
-  I used both Docker Scout and Trivy to identify container and application vulnerabilities, complemented by Govulncheck to analyse Go specific vulnerabilities.
-
-  #### Vulnerability Assessment – Before Remediation (Scout and Trivy)
-
-  | Severity | Single Scout | Single Trivy | Multi Scout | Multi Trivy |
-  |---|---:|---:|---:|---:|
-  | Critical | 10 | 5 | 10 | 1 |
-  | High | 54 | 267 | 35 | 56 |
-  | Medium | 67 | 1,048 | 36 | 143 |
-  | Low | 172 | 1,038 | 45 | 99 |
-  | Unspecified / Unknown | 12 | 44 | 1 | 21 |
-  | **Total findings** | **315** | **2,402** | **127** | **320** |
-
-  The differences between different scanners are to highlight the importance of understanding scanner coverage, vulnerability databases and severity classifications.
-
-  Also, both scanners show a significant reduction in reported vulnerabilities when moving from a single-stage to a multi-stage build. This demonstrates that optimising the container build reduces the attack surface but does not necessarily address vulnerabilities per se.
-
-  #### Application Vulnerability Reachability Analysis (Govulncheck)
-
-  To complement Docker Scout and Trivy, I used Govulncheck to perform a deeper analysis of the Go application and its dependencies. Since both containers use the same source code and application dependencies, the analysis is relevant to both images. This is also supported by Trivy identifying the same 65 Go-related findings in both images.
+    I used both Docker Scout and Trivy to identify container and application vulnerabilities, complemented by Govulncheck to analyse Go specific vulnerabilities.
   
-  Govulncheck identified:
+    #### Vulnerability Assessment – Before Remediation (Scout and Trivy)
   
-  - 11 vulnerabilities in functions reachable from the application.
-  - 8 additional vulnerabilities in imported packages.
-  - 43 additional vulnerabilities in required modules.
+    | Severity | Single Scout | Single Trivy | Multi Scout | Multi Trivy |
+    |---|---:|---:|---:|---:|
+    | Critical | 10 | 5 | 10 | 1 |
+    | High | 54 | 267 | 35 | 56 |
+    | Medium | 67 | 1,048 | 36 | 143 |
+    | Low | 172 | 1,038 | 45 | 99 |
+    | Unspecified / Unknown | 12 | 44 | 1 | 21 |
+    | **Total findings** | **315** | **2,402** | **127** | **320** |
   
-  All 11 reachable vulnerabilities originate from golang.org/x/net.
+    The differences between different scanners are to highlight the importance of understanding scanner coverage, vulnerability databases and severity classifications.
   
-  This provides an additional dimension to vulnerability management by distinguishing between vulnerable components being present and vulnerable functions being reachable from the application. While all identified vulnerabilities should be evaluated, reachability analysis helps prioritise remediation based on potential exposure rather than vulnerability counts alone.
+    Also, both scanners show a significant reduction in reported vulnerabilities when moving from a single-stage to a multi-stage build. This demonstrates that optimising the container build reduces the attack surface but does not necessarily address vulnerabilities per se.
+  
+    #### Application Vulnerability Reachability Analysis (Govulncheck)
+  
+    To complement Docker Scout and Trivy, I used Govulncheck to perform a deeper analysis of the Go application and its dependencies. Since both containers use the same source code and application dependencies, the analysis is relevant to both images. This is also supported by Trivy identifying the same 65 Go-related findings in both images.
+    
+    Govulncheck identified:
+    
+    - 11 vulnerabilities in functions reachable from the application.
+    - 8 additional vulnerabilities in imported packages.
+    - 43 additional vulnerabilities in required modules.
+    
+    All 11 reachable vulnerabilities originate from golang.org/x/net.
+    
+    This provides an additional dimension to vulnerability management by distinguishing between vulnerable components being present and vulnerable functions being reachable from the application. While all identified vulnerabilities should be evaluated, reachability analysis helps prioritise remediation based on potential exposure rather than vulnerability counts alone.
 
 - Document all vulnerabilities found
 
-  All identified vulnerabilities, regardless of severity, are in the following reports:
-  - [Single-stage – Docker Scout](reports/before/single-scout.md)
-  - [Multi-stage – Docker Scout](reports/before/multi-scout.md)
-  - [Single-stage – Trivy](reports/before/single-v1.txt)
-  - [Multi-stage – Trivy](reports/before/multi-v1.txt)
-  - [Go Application – Govulncheck](https://github.com/UlfAndreasson/chainguard-technical-challenge/blob/solution/reports/before/govulncheck.txt)
+    All identified vulnerabilities, regardless of severity, are in the following reports:
+    - [Single-stage – Docker Scout](reports/before/single-scout.md)
+    - [Multi-stage – Docker Scout](reports/before/multi-scout.md)
+    - [Single-stage – Trivy](reports/before/single-v1.txt)
+    - [Multi-stage – Trivy](reports/before/multi-v1.txt)
+    - [Go Application – Govulncheck](https://github.com/UlfAndreasson/chainguard-technical-challenge/blob/solution/reports/before/govulncheck.txt)
 
 - Compare results between both approaches
 
-  Both images report 10 critical vulnerabilities, demonstrating that a multi-stage build alone is not sufficient. Further analysis and dependency remediation are required.
-
-  | Metric | Single-stage | Multi-stage | Reduction |
-  |---|---:|---:|---:|
-  | Image size | 1,627 MB | 154 MB | 90.5% |
-  | Installed packages | 306 | 143 | 53.3% | 
-  | Critical CVEs | 10 | 10 | 0.0% |
-  | High CVEs | 54 | 35 | 35.2% |
-  | Medium CVEs | 67 | 36 | 46.3% |
-  | Low CVEs | 172 | 45 | 73.8% |
-  | Unspecified CVEs | 12 | 1 | 91.7% |
-  | **Total CVEs** | **315** | **127** | **59.7%** |
-
-  **Container architecture**
+    Both images report 10 critical vulnerabilities, demonstrating that a multi-stage build alone is not sufficient. Further analysis and dependency remediation are required.
   
-  The multi-stage build reduces image size by approximately 90% and the number of detected packages by 53%. Docker Scout reports a 59.7% reduction in vulnerability findings, while Trivy reports a reduction of 86.7%. The main reason for this reduction is the removal of unnecessary build tools, development libraries and other packages from the runtime image.
+    | Metric | Single-stage | Multi-stage | Reduction |
+    |---|---:|---:|---:|
+    | Image size | 1,627 MB | 154 MB | 90.5% |
+    | Installed packages | 306 | 143 | 53.3% | 
+    | Critical CVEs | 10 | 10 | 0.0% |
+    | High CVEs | 54 | 35 | 35.2% |
+    | Medium CVEs | 67 | 36 | 46.3% |
+    | Low CVEs | 172 | 45 | 73.8% |
+    | Unspecified CVEs | 12 | 1 | 91.7% |
+    | **Total CVEs** | **315** | **127** | **59.7%** |
   
-  **OS vs. application vulnerabilities**
-  
-  Trivy reports a reduction in OS-related findings from 2,337 to 255. However, the same 65 Go-related findings remain in both images. In the single-stage image, packages such as linux-libc-dev, binutils and curl-related libraries account for approximately 66% of the OS-related findings. Within the application, golang.org/x/net and golang.org/x/crypto account for 56 of the 65 reported findings.
-  
-  This demonstrates that reducing the container attack surface and patching application dependencies are two separate but complementary activities.
-  
-  **Scanner comparison**
-  
-  Docker Scout and Trivy report significantly different vulnerability counts, even when scanning the same container images. These differences can be attributed to vulnerability databases, package identification, reporting granularity and severity classification. For example, CVE-2024-45337 is classified as Critical by Docker Scout but High by Trivy. This highlights the importance of understanding how scanners identify and classify vulnerabilities rather than relying solely on the total number of reported findings.
-  
-  **Remediation priorities**
-  
-  Based on the findings, the next steps are to:
-  
-  - Analyse the reachability of vulnerable Go functions.
-  - Update vulnerable application dependencies.
-  - Evaluate alternative or more secure base images.
-  - Rebuild and rescan both container images.
-  - Validate that the application remains functional.
-  
-  The objective is to reduce both the attack surface and the actual security risk, rather than simply achieving a lower CVE count.
+    **Container architecture**
+    
+    The multi-stage build reduces image size by approximately 90% and the number of detected packages by 53%. Docker Scout reports a 59.7% reduction in vulnerability findings, while Trivy reports a reduction of 86.7%. The main reason for this reduction is the removal of unnecessary build tools, development libraries and other packages from the runtime image.
+    
+    **OS vs. application vulnerabilities**
+    
+    Trivy reports a reduction in OS-related findings from 2,337 to 255. However, the same 65 Go-related findings remain in both images. In the single-stage image, packages such as linux-libc-dev, binutils and curl-related libraries account for approximately 66% of the OS-related findings. Within the application, golang.org/x/net and golang.org/x/crypto account for 56 of the 65 reported findings.
+    
+    This demonstrates that reducing the container attack surface and patching application dependencies are two separate but complementary activities.
+    
+    **Scanner comparison**
+    
+    Docker Scout and Trivy report significantly different vulnerability counts, even when scanning the same container images. These differences can be attributed to vulnerability databases, package identification, reporting granularity and severity classification. For example, CVE-2024-45337 is classified as Critical by Docker Scout but High by Trivy. This highlights the importance of understanding how scanners identify and classify vulnerabilities rather than relying solely on the total number of reported findings.
+    
+    **Remediation priorities**
+    
+    Based on the findings, the next steps are to:
+    
+    - Analyse the reachability of vulnerable Go functions.
+    - Update vulnerable application dependencies.
+    - Evaluate alternative or more secure base images.
+    - Rebuild and rescan both container images.
+    - Validate that the application remains functional.
+    
+    The objective is to reduce both the attack surface and the actual security risk, rather than simply achieving a lower CVE count.
 
 
 **3. Remediation**
 - Patch the Go application (and its dependencies)
+
+    Based on the initial assessment, I identified six vulnerable Go modules accounting for 65 vulnerability findings. Govulncheck also identified 11 reachable vulnerabilities in `golang.org/x/net`. I chose to use Go's native dependency management tools within the existing single-stage container, keeping the build environment and compiler unchanged.
+        
+    **Dependency updates**
+    
+    | Dependency | Before | After |
+    |---|---|---|
+    | Gin Framework | v1.8.1 | v1.12.0 |
+    | golang.org/x/net | 2021-02-26 | v0.65.0 |
+    | golang.org/x/crypto | 2021-07-11 | v0.61.0 |
+    | golang.org/x/sys | 2021-08-06 | v0.51.0 |
+    | golang.org/x/text | v0.3.6 | v0.45.0 |
+    | Google Protobuf | v1.28.0 | v1.36.12 |
+    | Minimum Go requirement | 1.18 | 1.26.0 |
+    | Go compiler | 1.27.5 | 1.27.5 |
+        
+    All modules were successfully verified, and the application compiled without requiring any changes to `main.go`. The dependency upgrades also introduced new dependencies, which need to be evaluated during the next vulnerability scan.
+            
 - Update or optimize base images as needed
 - Rescan and document improvements
 
