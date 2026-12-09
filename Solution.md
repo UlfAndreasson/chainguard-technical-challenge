@@ -6,11 +6,11 @@ In this technical challenge I will be
 
 ### 1. Spin up a Linux VM
 
-Spin up a Linux virtual machine using your preferred virtualization platform.
+I choose to run Docker Desktop on/in my macbook   
 
 ### 2. Install Container Engine
 
-Within this VM, install a container engine of your choice.
+I install golang:1-bookworm as the app is written in Go and has the following Debian 12 plus Go SDK, compiler, necessary build tools, system libraries and other tools for managing Go dependencies
 
 ### 3. Clone the Repository
 ```bash
@@ -32,6 +32,20 @@ Work with the Go application located in the `/go` directory of this repository. 
 
 **1. Containerization**
 - Create a single-stage Dockerfile
+
+```FROM golang:1-bookworm AS builder
+WORKDIR /app
+COPY go/go.mod go/go.sum ./
+RUN go mod download
+COPY go/main.go ./
+RUN CGO_ENABLED=0 go build -o hello-server .
+FROM debian:bookworm-slim
+COPY --from=builder /app/hello-server /hello-server
+USER 65532:65532
+EXPOSE 8080
+ENTRYPOINT ["/hello-server"]
+´´´
+
 - Create a multi-stage Dockerfile
 - Use any base image of your choice
 
