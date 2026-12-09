@@ -113,17 +113,32 @@ In this technical challenge I will be ...
 - Compare results between both approaches
 
     Both images report 10 critical vulnerabilities, demonstrating that a multi-stage build alone is not sufficient. Further analysis and dependency remediation are required.
-  
+
     | Metric | Single-stage | Multi-stage | Reduction |
     |---|---:|---:|---:|
-    | Image size | 1,627 MB | 154 MB | 90.5% |
-    | Installed packages | 306 | 143 | 53.3% | 
-    | Critical CVEs | 10 | 10 | 0.0% |
-    | High CVEs | 54 | 35 | 35.2% |
-    | Medium CVEs | 67 | 36 | 46.3% |
-    | Low CVEs | 172 | 45 | 73.8% |
-    | Unspecified CVEs | 12 | 1 | 91.7% |
-    | **Total CVEs** | **315** | **127** | **59.7%** |
+    | Disk usage | 1,627 MB | 154 MB | 90.5% |
+    | Content size | 375 MB | 34.6 MB | 90.8% |
+    | Detected packages (Scout) | 306 | 143 | 53.3% |
+    | **Docker Scout** | | | |
+  
+    | Critical | 10 | 10 | 0.0% |
+    | High | 54 | 35 | 35.2% |
+    | Medium | 67 | 36 | 46.3% |
+    | Low | 172 | 45 | 73.8% |
+    | Unspecified | 12 | 1 | 91.7% |
+    | **Total Scout findings** | **315** | **127** | **59.7%** |
+  
+    | **Trivy** | | | |
+    | Critical | 5 | 1 | 80.0% |
+    | High | 267 | 56 | 79.0% |
+    | Medium | 1,048 | 143 | 86.4% |
+    | Low | 1,038 | 99 | 90.5% |
+    | Unknown | 44 | 21 | 52.3% |
+    | **Total Trivy findings** | **2,402** | **320** | **86.7%** |
+  
+    | **Vulnerability origin (Trivy)** | | | |
+    | OS findings | 2,337 | 255 | 89.1% |
+    | Go findings | 65 | 65 | 0.0% |
   
     **Container architecture**
     
@@ -155,7 +170,15 @@ In this technical challenge I will be ...
 **3. Remediation**
 - Patch the Go application (and its dependencies)
 
-    Based on the initial assessment, I identified six vulnerable Go modules accounting for 65 vulnerability findings. Govulncheck also identified 11 reachable vulnerabilities in `golang.org/x/net`. I chose to use Go's native dependency management tools within the existing single-stage container, keeping the build environment and compiler unchanged.
+    Based on the initial assessment, I identified six vulnerable Go modules accounting for 65 vulnerability findings. Govulncheck also identified 11 reachable vulnerabilities in `golang.org/x/net`. I used Go's native dependency management tools within the existing single-stage container, keeping the build environment and compiler unchanged.
+        
+    - `go list` and `go mod why` to understand existing dependencies.
+    - `go get` to upgrade vulnerable modules.
+    - `go mod tidy` and `go mod verify` to manage and verify dependencies.
+    - `go test` and `go build` to validate compilation.
+    - `go version -m` to verify the dependencies included in the compiled binary.
+    
+    I then rebuilt both container images without changing the base image selections, allowing me to measure the impact of application remediation separately.
         
     **Dependency updates**
     
@@ -170,7 +193,7 @@ In this technical challenge I will be ...
     | Minimum Go requirement | 1.18 | 1.26.0 |
     | Go compiler | 1.27.5 | 1.27.5 |
         
-    All modules were successfully verified, and the application compiled without requiring any changes to `main.go`. The dependency upgrades also introduced new transitive dependencies. And during the follwing scan we could see that one of these new vulnerability in a transitive dependency, `github.com/quic-go/quic-go`.
+      However, the dependency upgrades introduced new transitive dependencies. During the subsequent vulnerability scan, a new vulnerability (CVE-2026-40898 / GO-2026-5676) was identified in `github.com/quic-go/quic-go`.
     
     A targeted upgrade from v0.59.0 to v0.59.1 was performed, followed by another build and vulnerability assessment.
     
