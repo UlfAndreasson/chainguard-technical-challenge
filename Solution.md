@@ -365,7 +365,6 @@ All deliverables are available in the solution branch.
   - [Before remediation](reports/before/)
   - [After remediation](reports/after/)
 
-- [Documentation of findings and methodology](Solution.md)
 - [Deployment validation report](reports/after/deployment-validation.txt)
 
 ---
