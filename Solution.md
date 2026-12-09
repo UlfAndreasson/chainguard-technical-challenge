@@ -482,36 +482,6 @@ I see AI as a valuable tool in modern Solutions Engineering, helping accelerate 
 
 ---
 
-## Presentation & Interview
-
-Prepare a 30-45 minute technical presentation covering:
-
-**Environment & Architecture (5-10 min)**
-- Setup decisions and rationale
-- Tool selection justification
-
-**Deep Dive (10-15 min)**
-- Dockerfile design choices
-- Security findings and remediation approach
-- Production challenges for traditional container builds
-- Bonus tasks (if completed)
-
-**Q&A (5-10 min)**
-- Security best practices
-- Supply chain considerations
-- Operational challenges
-
-Prepare to walk live through your setup, Dockerfiles, and results of your findings (results can be presented using a slide deck).
-
-## Evaluation Criteria
-
-Your presentation will be assessed on:
-- Problem-solving approach and technical reasoning
-- Security awareness and analysis depth
-- Quality of work completed (over quantity)
-- Code quality and documentation (where needed)
-- Communication and presentation skills
-- Ability to articulate challenges and tradeoffs
 
 ---
 
