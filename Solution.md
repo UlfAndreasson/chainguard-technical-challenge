@@ -73,43 +73,65 @@ hello-server:chainguard-v1   cfdea92e84e7       18.8MB         6.53MB
 **2. Security Analysis**
 - Scan both containers with a CVE scanner
 
-I used both docker scout cves as well as trivy
+  I used both docker scout cves as well as trivy to identify container and application vulnerabilities,
+  complemented by Govulncheck to analyse Go specific vulnerabilities.
 
-### Vulnerability Assessment – Before Remediation
+  ### Vulnerability Assessment – Before Remediation
 
-Both container images were scanned using Docker Scout.
+  Both container images were scanned using Docker Scout.
 
-| Metric | Single-stage | Multi-stage | Reduction |
-|---|---:|---:|---:|
-| Image size | 1,627 MB | 154 MB | 90.5% |
-| Installed packages | 306 | 143 | 53.3% |
-| Critical CVEs | 10 | 10 | 0.0% |
-| High CVEs | 54 | 35 | 35.2% |
-| Medium CVEs | 67 | 36 | 46.3% |
-| Low CVEs | 172 | 45 | 73.8% |
-| Unspecified CVEs | 12 | 1 | 91.7% |
-| **Total CVEs** | **315** | **127** | **59.7%** |
+- Scan both containers with a CVE scanner
 
-The multi-stage build significantly reduces the image
-size, installed packages and reported vulnerabilities.
+  I used both Docker Scout and Trivy to identify vulnerabilities in the container images.
 
-However, all 10 critical vulnerabilities remain,
-demonstrating that optimizing the container build
-alone is not sufficient. Application dependencies
-also need to be addressed.
+  ### Vulnerability Assessment – Before Remediation
 
-### Complete Vulnerability Reports
+  #### Docker Scout
 
-All identified vulnerabilities, regardless of severity,
-are documented in the following reports:
+  | Metric | Single-stage | Multi-stage |
+  |---|---:|---:|
+  | Image size | 1,627 MB | 154 MB |
+  | Installed packages | 306 | 143 |
+  | Critical CVEs | 10 | 10 |
+  | High CVEs | 54 | 35 |
+  | Medium CVEs | 67 | 36 |
+  | Low CVEs | 172 | 45 |
+  | Unspecified CVEs | 12 | 1 |
+  | **Total CVEs** | **315** | **127** |
 
-- [Single-stage – Docker Scout](reports/before/single-scout.md)
-- [Multi-stage – Docker Scout](reports/before/multi-scout.md)
-- [Single-stage – Trivy](reports/before/single-v1.txt)
-- [Multi-stage – Trivy](reports/before/multi-v1.txt)
-- 
+  
 - Document all vulnerabilities found
+
+  ### Complete Vulnerability Reports
+
+  All identified vulnerabilities, regardless of severity, are documented in the following reports:
+
+  - [Single-stage – Docker Scout](reports/before/single-scout.md)
+  - [Multi-stage – Docker Scout](reports/before/multi-scout.md)
+  - [Single-stage – Trivy](reports/before/single-v1.txt)
+  - [Multi-stage – Trivy](reports/before/multi-v1.txt)
+
 - Compare results between both approaches
+
+  Both images report 10 critical vulnerabilities, demonstrating that a multi-stage build alone is not sufficient. Further analysis and dependency remediation are required.
+
+
+  | Metric | Single-stage | Multi-stage | Reduction |
+  |---|---:|---:|---:|
+  | Image size | 1,627 MB | 154 MB | 90.5% |
+  | Installed packages | 306 | 143 | 53.3% | 
+  | Critical CVEs | 10 | 10 | 0.0% |
+  | High CVEs | 54 | 35 | 35.2% |
+  | Medium CVEs | 67 | 36 | 46.3% |
+  | Low CVEs | 172 | 45 | 73.8% |
+  | Unspecified CVEs | 12 | 1 | 91.7% |
+  | **Total CVEs** | **315** | **127** | **59.7%** |
+
+  The multi-stage build significantly reduces the image size, installed packages and reported vulnerabilities.
+
+  However, all 10 critical vulnerabilities remain, demonstrating that optimizing the container build
+  alone is not sufficient. Application dependencies also need to be addressed.
+
 
 **3. Remediation**
 - Patch the Go application (and its dependencies)
