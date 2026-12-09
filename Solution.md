@@ -8,17 +8,19 @@ In this technical challenge I will be ...
 
 ### 2. Spin up a Linux VM
 
-I choose to run Docker Desktop on/in my macbook   
+I choose to run on my macbook   
 
 ### 3. Install Container Engine
 
-I install golang:1-bookworm as the app is written in Go and has the following Debian plus SDK, build tools, system libraries and other tools for managing Go dependencies
+I run Docker Desktop on/in my macbook   
 
 ## Container Security Fundamentals
 
 Working with the Go application located in the `/go` directory of this repository. 
 
 ### Requirements
+
+I install golang:1-bookworm as the app is written in Go and has the following Debian plus SDK, build tools, system libraries and other tools for managing Go dependencies
 
 **1. Containerization**
 - Create a single-stage Dockerfile
