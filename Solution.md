@@ -457,6 +457,16 @@ This lab demonstrates image signing, manual signature verification and deploymen
 In a production environment, I would also implement registry authentication, TLS, secure key management, automated signature verification and Kubernetes admission policies to enforce trusted images.
 
 
+
+
+
+### Use of AI
+
+As part of this challenge, I used AI tools (chatGPT & Claude), to support my research, explore different technical approaches, troubleshoot issues and assist with documentation.
+
+I see AI as a valuable tool in modern Solutions Engineering, helping accelerate learning, problem-solving and technical validation. However, it does not replace the need to understand the underlying technologies, evaluate the results and make informed technical decisions.
+
+
 ---
 
 ## Presentation & Interview
