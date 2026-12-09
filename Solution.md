@@ -219,8 +219,6 @@ In this technical challenge I will be ...
       
 - Update or optimize base images as needed
 
-    - Update or optimize base images as needed
-
       After addressing the application vulnerabilities, I focused on reducing the remaining OS-related vulnerabilities.
       I evaluated three different approaches:
   
