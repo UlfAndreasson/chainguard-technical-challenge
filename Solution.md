@@ -111,6 +111,7 @@ hello-server:chainguard-v1   cfdea92e84e7       18.8MB         6.53MB
   - [Multi-stage – Docker Scout](reports/before/multi-scout.md)
   - [Single-stage – Trivy](reports/before/single-v1.txt)
   - [Multi-stage – Trivy](reports/before/multi-v1.txt)
+  - [Go Application – Govulncheck](https://github.com/UlfAndreasson/chainguard-technical-challenge/blob/solution/reports/before/govulncheck.txt)
 
 - Compare results between both approaches
 
