@@ -256,6 +256,50 @@ In this technical challenge I will be ...
       All approaches use the same patched application dependencies, allowing me to evaluate the impact of base image optimisation separately.
         
 - Rescan and document improvements
+  
+      All final container images were rescanned using Docker Scout and Trivy, including both OS and application vulnerabilities.
+  
+      | Image | Docker Scout | Trivy OS | Trivy Go | Trivy Total |
+      |---|---:|---:|---:|---:|
+      | Single v1 – Original | 315 | 2,337 | 65 | 2,402 |
+      | Single v2.1 – App patched | 250 | 2,337 | 0 | 2,337 |
+      | Single v3 – OS patched | 237 | 2,278 | 0 | 2,278 |
+      | Multi v1 – Original | 127 | 255 | 65 | 320 |
+      | Multi v2.1 – App patched | 62 | 255 | 0 | 255 |
+      | Multi v3.1 – OS patched | 49 | 204 | 0 | 204 |
+      | **Scratch v3** | **0** | **0** | **0** | **0** |
+      | **Chainguard v3** | **0** | **0** | **0** | **0** |
+  
+      **Traditional OS patching results**
+  
+      | Metric | Single-stage | Multi-stage |
+      |---|---:|---:|
+      | Docker Scout findings reduction | 5.2% | 21.0% |
+      | Trivy findings reduction | 2.5% | 20.0% |
+      | Trivy findings with available fixes before patching | 59 | 51 |
+      | Trivy findings with available fixes after patching | 0 | 0 |
+      | Remaining Trivy Critical findings | 5 | 1 |
+  
+      Although all findings with available fixes identified by Trivy were resolved, a significant number of vulnerabilities remain.
+      This demonstrates a limitation of traditional OS patching: security teams depend on upstream maintainers to provide fixes, even when vulnerable packages are not required by the application.
+  
+      **Scratch vs. Chainguard**
+  
+      | Metric | Scratch | Chainguard Static |
+      |---|---:|---:|
+      | Disk usage | 30.5 MB | 31.1 MB |
+      | Content size | 10.5 MB | 10.6 MB |
+      | Detected packages (Scout) | 21 | 26 |
+      | OS packages (Trivy) | 0 | 2 |
+      | Go components (Trivy) | 21 | 21 |
+      | Docker Scout findings | 0 | 0 |
+      | Trivy findings | 0 | 0 |
+      | CA certificates | No | Yes |
+      | Maintained OS base | No | Yes |
+      | Shell | No | No |
+      | Non-root user | Yes | Yes |
+  
+      Both Scratch and Chainguard achieve zero reported vulnerabilities within the scope of the scanners. However, Chainguard provides a maintained minimal runtime with only a small increase in image size compared to Scratch.
 
 **4. Deployment**
 - Run as a standalone container
