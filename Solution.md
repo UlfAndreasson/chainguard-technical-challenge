@@ -371,19 +371,91 @@ All deliverables are available in the solution branch.
 
 ## Bonus Tasks (Optional)
 
-If time permits, explore these advanced topics:
+I completed the bonus tasks using the final single-stage (v3) and multi-stage (v3.1) container images.
 
-**Supply Chain Security**
+### Supply Chain Security
 - Generate SBOM for each container
 - Sign container images
 - Deploy a local container registry
 - Push signed images to your registry
 
-**Kubernetes Deployment**
+**Generate SBOM for each container**
+
+I used Docker Scout to generate Software Bills of Materials (SBOMs) in the SPDX 2.3 standard format.
+
+| Metric | Single v3 | Multi v3.1 | Reduction |
+|---|---:|---:|---:|
+| Indexed packages | 311 | 147 | 52.7% |
+| SPDX package entries | 439 | 192 | 56.3% |
+| Docker Scout findings | 237 | 49 | 79.3% |
+
+The SBOM provides visibility into software components, dependencies and versions, supporting vulnerability management and software supply chain security.
+
+**Deploy a local container registry**
+
+I deployed a local OCI registry using Distribution (registry:3), accessible through localhost:5001. Both final container images were tagged and pushed to the registry using Docker.
+
+**Sign container images and verify signatures**
+
+I used Cosign v3.1.6 to generate a signing key pair, sign both container images and verify their signatures. Both images were signed using their SHA256 digests rather than mutable image tags.
+
+| Validation | Single v3 | Multi v3.1 |
+|---|---|---|
+| Pushed to registry | Pass | Pass |
+| Signed by digest | Pass | Pass |
+| Signature verification | Pass | Pass |
+
+For this local lab, I used key-based signing without requiring public transparency log verification. The private key is stored outside the repository. Only the public key and verification results are shared.
+
+**Supply Chain Security deliverables**
+
+- [Single-stage SBOM](reports/after/single-sbom-v3.spdx.json)
+- [Multi-stage SBOM](reports/after/multi-sbom-v3.1.spdx.json)
+- [Single-stage signature verification](reports/after/single-signature-verification.json)
+- [Multi-stage signature verification](reports/after/multi-signature-verification.json)
+- [Cosign public key](reports/after/cosign.pub)
+
+### Kubernetes Deployment
 - Deploy a local Kubernetes cluster
 - Deploy the application to Kubernetes
 - Create Kubernetes manifests
 - Validate cluster deployment
+
+**Deploy a local Kubernetes cluster**
+
+I used Kind to deploy a local Kubernetes v1.37.0 cluster within Docker Desktop. The local registry was connected to the Kind network, allowing Kubernetes to retrieve images directly from the registry.
+
+**Create Kubernetes manifests and deploy the application**
+
+I created two Deployments and two ClusterIP Services using declarative YAML manifests. Both deployments reference the previously signed and verified image digests. The multi-stage deployment also enforces non-root execution and disables privilege escalation. HTTP readiness probes were configured for both deployments.
+
+**Validate cluster deployment**
+
+I used kubectl to verify deployment status, pod readiness and services, followed by HTTP validation using curl through local port forwarding.
+
+| Validation | Single v3 | Multi v3.1 |
+|---|---|---|
+| Deployment rollout | Successful | Successful |
+| Pods ready | 1/1 | 1/1 |
+| Pod status | Running | Running |
+| Restarts | 0 | 0 |
+| Local port | 8101 | 8102 |
+| HTTP status | 200 OK | 200 OK |
+| Application response | Pass | Pass |
+
+Both applications returned the expected "Hello World!" response.
+
+**Kubernetes deliverables**
+
+- [Kubernetes manifests](kubernetes.yaml)
+- [Kubernetes validation report](reports/after/kubernetes-validation.txt)
+
+**Production considerations**
+
+This lab demonstrates image signing, manual signature verification and deployment using immutable image digests.
+
+In a production environment, I would also implement registry authentication, TLS, secure key management, automated signature verification and Kubernetes admission policies to enforce trusted images.
+
 
 ---
 
