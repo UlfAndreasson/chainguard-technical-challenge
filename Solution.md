@@ -76,36 +76,30 @@ hello-server:chainguard-v1   cfdea92e84e7       18.8MB         6.53MB
   I used both docker scout cves as well as trivy to identify container and application vulnerabilities,
   complemented by Govulncheck to analyse Go specific vulnerabilities.
 
-  ### Vulnerability Assessment – Before Remediation
+  ### Vulnerability Assessment (Docker Scout) – Before Remediation 
 
-  Both container images were scanned using Docker Scout.
+    ### Vulnerability Assessment – Before Remediation
 
-- Scan both containers with a CVE scanner
+  | Severity | Single Scout | Single Trivy | Multi Scout | Multi Trivy |
+  |---|---:|---:|---:|---:|
+  | Critical | 10 | 5 | 10 | 1 |
+  | High | 54 | 267 | 35 | 56 |
+  | Medium | 67 | 1,048 | 36 | 143 |
+  | Low | 172 | 1,038 | 45 | 99 |
+  | Unspecified / Unknown | 12 | 44 | 1 | 21 |
+  | **Total findings** | **315** | **2,402** | **127** | **320** |
 
-  I used both Docker Scout and Trivy to identify vulnerabilities in the container images.
+  Both scanners show a significant reduction in reported vulnerabilities when moving from a single-stage to a multi-stage build.
 
-  ### Vulnerability Assessment – Before Remediation
+  Trivy reports a reduction in OS-related findings from 2,337 to 255, while the 65 Go-related findings remain unchanged.
 
-  #### Docker Scout
+  This demonstrates that optimising the container build reduces the attack surface but does not address vulnerabilities within the application and its dependencies.
 
-  | Metric | Single-stage | Multi-stage |
-  |---|---:|---:|
-  | Image size | 1,627 MB | 154 MB |
-  | Installed packages | 306 | 143 |
-  | Critical CVEs | 10 | 10 |
-  | High CVEs | 54 | 35 |
-  | Medium CVEs | 67 | 36 |
-  | Low CVEs | 172 | 45 |
-  | Unspecified CVEs | 12 | 1 |
-  | **Total CVEs** | **315** | **127** |
-
+  The differences between Docker Scout and Trivy also highlight the importance of understanding scanner coverage, vulnerability databases and severity classifications.
   
 - Document all vulnerabilities found
 
-  ### Complete Vulnerability Reports
-
   All identified vulnerabilities, regardless of severity, are documented in the following reports:
-
   - [Single-stage – Docker Scout](reports/before/single-scout.md)
   - [Multi-stage – Docker Scout](reports/before/multi-scout.md)
   - [Single-stage – Trivy](reports/before/single-v1.txt)
