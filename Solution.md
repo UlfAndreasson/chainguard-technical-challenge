@@ -1,0 +1,198 @@
+# RESPONSE: Chainguard Solutions Engineer Technical Challenge
+
+In this technical challenge I will be ...
+
+## Environment Setup
+
+### 1. Clone the Repository
+
+### 2. Spin up a Linux VM
+
+I choose to run Docker Desktop on/in my macbook   
+
+### 3. Install Container Engine
+
+I install golang:1-bookworm as the app is written in Go and has the following Debian 12 plus Go SDK, compiler, necessary build tools, system libraries and other tools for managing Go dependencies
+
+## Container Security Fundamentals
+
+Working with the Go application located in the `/go` directory of this repository. 
+
+### Requirements
+
+**1. Containerization**
+- Create a single-stage Dockerfile
+
+```
+FROM golang:1-bookworm AS builder
+WORKDIR /app
+COPY go/go.mod go/go.sum ./
+RUN go mod download
+COPY go/main.go ./
+RUN CGO_ENABLED=0 go build -o hello-server .
+FROM debian:bookworm-slim
+COPY --from=builder /app/hello-server /hello-server
+USER 65532:65532
+EXPOSE 8080
+ENTRYPOINT ["/hello-server"]
+```
+
+- Create a multi-stage Dockerfile
+
+```
+FROM golang:1-bookworm AS builder
+WORKDIR /app
+COPY go/go.mod go/go.sum ./
+RUN go mod download
+COPY go/main.go ./
+RUN CGO_ENABLED=0 go build -o hello-server .
+FROM debian:bookworm-slim
+COPY --from=builder /app/hello-server /hello-server
+USER 65532:65532
+EXPOSE 8080
+ENTRYPOINT ["/hello-server"]
+```
+
+```
+~/chainguard-technical-challenge/chainguard-technical-challenge 16:49 % curl localhost:8081
+Hello World!
+~/chainguard-technical-challenge/chainguard-technical-challenge 16:49 % curl localhost:8082
+Hello World!
+~/chainguard-technical-challenge/chainguard-technical-challenge 16:49 % curl localhost:8083
+Hello World!%
+```
+
+```
+docker images hello-server
+IMAGE                        ID             DISK USAGE   CONTENT SIZE   EXTRA
+hello-server:single-v1       9dcdc95aa64c       1.63GB          375MB
+hello-server:multi-v1        88781fab8367        154MB         34.6MB
+hello-server:chainguard-v1   cfdea92e84e7       18.8MB         6.53MB
+```
+
+**2. Security Analysis**
+- Scan both containers with a CVE scanner
+
+  I used both docker scout cves as well as trivy to identify container and application vulnerabilities,
+  complemented by Govulncheck to analyse Go specific vulnerabilities.
+
+  ### Vulnerability Assessment (Docker Scout) – Before Remediation 
+
+    ### Vulnerability Assessment – Before Remediation
+
+  | Severity | Single Scout | Single Trivy | Multi Scout | Multi Trivy |
+  |---|---:|---:|---:|---:|
+  | Critical | 10 | 5 | 10 | 1 |
+  | High | 54 | 267 | 35 | 56 |
+  | Medium | 67 | 1,048 | 36 | 143 |
+  | Low | 172 | 1,038 | 45 | 99 |
+  | Unspecified / Unknown | 12 | 44 | 1 | 21 |
+  | **Total findings** | **315** | **2,402** | **127** | **320** |
+
+  Both scanners show a significant reduction in reported vulnerabilities when moving from a single-stage to a multi-stage build.
+
+  Trivy reports a reduction in OS-related findings from 2,337 to 255, while the 65 Go-related findings remain unchanged.
+
+  This demonstrates that optimising the container build reduces the attack surface but does not address vulnerabilities within the application and its dependencies.
+
+  The differences between Docker Scout and Trivy also highlight the importance of understanding scanner coverage, vulnerability databases and severity classifications.
+  
+- Document all vulnerabilities found
+
+  All identified vulnerabilities, regardless of severity, are documented in the following reports:
+  - [Single-stage – Docker Scout](reports/before/single-scout.md)
+  - [Multi-stage – Docker Scout](reports/before/multi-scout.md)
+  - [Single-stage – Trivy](reports/before/single-v1.txt)
+  - [Multi-stage – Trivy](reports/before/multi-v1.txt)
+
+- Compare results between both approaches
+
+  Both images report 10 critical vulnerabilities, demonstrating that a multi-stage build alone is not sufficient. Further analysis and dependency remediation are required.
+
+
+  | Metric | Single-stage | Multi-stage | Reduction |
+  |---|---:|---:|---:|
+  | Image size | 1,627 MB | 154 MB | 90.5% |
+  | Installed packages | 306 | 143 | 53.3% | 
+  | Critical CVEs | 10 | 10 | 0.0% |
+  | High CVEs | 54 | 35 | 35.2% |
+  | Medium CVEs | 67 | 36 | 46.3% |
+  | Low CVEs | 172 | 45 | 73.8% |
+  | Unspecified CVEs | 12 | 1 | 91.7% |
+  | **Total CVEs** | **315** | **127** | **59.7%** |
+
+  The multi-stage build significantly reduces the image size, installed packages and reported vulnerabilities.
+
+  However, all 10 critical vulnerabilities remain, demonstrating that optimizing the container build
+  alone is not sufficient. Application dependencies also need to be addressed.
+
+
+**3. Remediation**
+- Patch the Go application (and its dependencies)
+- Update or optimize base images as needed
+- Rescan and document improvements
+
+**4. Deployment**
+- Run as a standalone container
+- Validate deployment is functional
+
+### Deliverables
+- All Dockerfiles
+- Vulnerability scan reports (before/after)
+- Documentation of findings and methodology
+
+---
+
+## Bonus Tasks (Optional)
+
+If time permits, explore these advanced topics:
+
+**Supply Chain Security**
+- Generate SBOM for each container
+- Sign container images
+- Deploy a local container registry
+- Push signed images to your registry
+
+**Kubernetes Deployment**
+- Deploy a local Kubernetes cluster
+- Deploy the application to Kubernetes
+- Create Kubernetes manifests
+- Validate cluster deployment
+
+---
+
+## Presentation & Interview
+
+Prepare a 30-45 minute technical presentation covering:
+
+**Environment & Architecture (5-10 min)**
+- Setup decisions and rationale
+- Tool selection justification
+
+**Deep Dive (10-15 min)**
+- Dockerfile design choices
+- Security findings and remediation approach
+- Production challenges for traditional container builds
+- Bonus tasks (if completed)
+
+**Q&A (5-10 min)**
+- Security best practices
+- Supply chain considerations
+- Operational challenges
+
+Prepare to walk live through your setup, Dockerfiles, and results of your findings (results can be presented using a slide deck).
+
+## Evaluation Criteria
+
+Your presentation will be assessed on:
+- Problem-solving approach and technical reasoning
+- Security awareness and analysis depth
+- Quality of work completed (over quantity)
+- Code quality and documentation (where needed)
+- Communication and presentation skills
+- Ability to articulate challenges and tradeoffs
+
+---
+
+
+
