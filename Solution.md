@@ -26,17 +26,14 @@ In this technical challenge I will be ...
 - Create a single-stage Dockerfile
 
   ```
-  FROM golang:1-bookworm AS builder
+  FROM golang:1-bookworm
   WORKDIR /app
   COPY go/go.mod go/go.sum ./
   RUN go mod download
   COPY go/main.go ./
   RUN CGO_ENABLED=0 go build -o hello-server .
-  FROM debian:bookworm-slim
-  COPY --from=builder /app/hello-server /hello-server
-  USER 65532:65532
   EXPOSE 8080
-  ENTRYPOINT ["/hello-server"]
+  ENTRYPOINT ["/app/hello-server"]
   ```
 
 - Create a multi-stage Dockerfile
