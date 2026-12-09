@@ -15,17 +15,17 @@ In this technical challenge I will be ...
 
   ### Tool selection
     
-    | Tool | Purpose | Why I chose it | Alternatives considered |
-    |---|---|---|---|
-    | Docker Desktop (macOS) | Container engine | Runs containers in a lightweight Linux VM, which meets the Linux VM requirement without a separately managed VM. Includes Docker Scout and supports Kind. | Podman, Colima, Rancher Desktop |
-    | Docker Scout | CVE scanning, SBOM | Built into the Docker CLI. One tool for both vulnerability scanning and SPDX SBOM generation. | Syft |
-    | Trivy | CVE scanning | Open source and widely used in CI/CD pipelines. Reports OS and language findings separately, with JSON output for comparison. | Grype |
-    | govulncheck | Go vulnerability analysis | The Go team's official tool, based on the Go vulnerability database. Its call-graph analysis shows which vulnerabilities the code can actually reach, which I used to prioritise remediation. | – |
-    | Cosign | Image signing and verification | Sigstore project and de facto standard for signing OCI images. Signatures are stored in the registry next to the image, and both key-based and keyless signing are supported. | Notation (Notary v2) |
-    | Distribution (registry:3) | Local OCI registry | Reference OCI registry implementation that runs as a single container. | Harbor, Zot |
-    | Kind | Local Kubernetes cluster | Runs Kubernetes nodes as Docker containers. Lightweight, quick to create and remove, and easy to connect to a local registry. | minikube, k3d |
-    
-    Using two image scanners with different vulnerability databases was deliberate: the differences between their results are part of the analysis, not noise.
+  | Tool | Purpose | Why I chose it | Alternatives considered |
+  |---|---|---|---|
+  | Docker Desktop (macOS) | Container engine | Runs containers in a lightweight Linux VM, which meets the Linux VM requirement without a separately managed VM. Includes Docker Scout and supports Kind. | Podman, Colima, Rancher Desktop |
+  | Docker Scout | CVE scanning, SBOM | Built into the Docker CLI. One tool for both vulnerability scanning and SPDX SBOM generation. | Syft |
+  | Trivy | CVE scanning | Open source and widely used in CI/CD pipelines. Reports OS and language findings separately, with JSON output for comparison. | Grype |
+  | govulncheck | Go vulnerability analysis | The Go team's official tool, based on the Go vulnerability database. Its call-graph analysis shows which vulnerabilities the code can actually reach, which I used to prioritise remediation. | – |
+  | Cosign | Image signing and verification | Sigstore project and de facto standard for signing OCI images. Signatures are stored in the registry next to the image, and both key-based and keyless signing are supported. | Notation (Notary v2) |
+  | Distribution (registry:3) | Local OCI registry | Reference OCI registry implementation that runs as a single container. | Harbor, Zot |
+  | Kind | Local Kubernetes cluster | Runs Kubernetes nodes as Docker containers. Lightweight, quick to create and remove, and easy to connect to a local registry. | minikube, k3d |
+  
+  Using two image scanners with different vulnerability databases was deliberate: the differences between their results are part of the analysis, not noise.
 
 ## Container Security Fundamentals
 
