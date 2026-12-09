@@ -13,7 +13,7 @@ In this technical challenge I will be ...
 
   I chose to use Docker Desktop on my MacBook instead of setting up a separate Linux VM. Thsi allowes me to focus on container security and remediation rather than infrastructure setup.
 
-  ### Tool selection
+  #### Tool selection
     
   | Tool | Purpose | Why I chose it | Alternatives considered |
   |---|---|---|---|
