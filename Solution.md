@@ -73,7 +73,7 @@ hello-server:chainguard-v1   cfdea92e84e7       18.8MB         6.53MB
 
   I used both Docker Scout and Trivy to identify container and application vulnerabilities, complemented by Govulncheck to analyse Go specific vulnerabilities.
 
-  #### Vulnerability Assessment – Before Remediation
+  #### Vulnerability Assessment – Before Remediation (Scout and Trivy)
 
   | Severity | Single Scout | Single Trivy | Multi Scout | Multi Trivy |
   |---|---:|---:|---:|---:|
@@ -88,9 +88,9 @@ hello-server:chainguard-v1   cfdea92e84e7       18.8MB         6.53MB
 
   Also, both scanners show a significant reduction in reported vulnerabilities when moving from a single-stage to a multi-stage build. This demonstrates that optimising the container build reduces the attack surface but does not necessarily address vulnerabilities per se.
 
-  #### Application Vulnerability Reachability Analysis
+  #### Application Vulnerability Reachability Analysis (Govulncheck)
 
-  To complement Docker Scout and Trivy, I used Govulncheck to perform a deeper analysis of the Go application and its dependencies.
+  To complement Docker Scout and Trivy, I used Govulncheck to perform a deeper analysis of the Go application and its dependencies. Since both containers use the same source code and application dependencies, the analysis is relevant to both images. This is also supported by Trivy identifying the same 65 Go-related findings in both images.
   
   Govulncheck identified:
   
