@@ -299,15 +299,16 @@ In this technical challenge I will be ...
     
     Both Scratch and Chainguard achieve zero reported vulnerabilities within the scope of the scanners. However, Chainguard provides a maintained minimal runtime with only a small increase in image size compared to Scratch.
 
-    **Final vulnerability reports**
-
-    | Image | Docker Scout | Trivy |
-    |---|---|---|
-    | Single v3 | [Report](reports/after/single-scout-full-v3.md) | [Report](reports/after/single-trivy-full-v3.json) |
-    | Multi v3.1 | [Report](reports/after/multi-scout-full-v3.1.md) | [Report](reports/after/multi-trivy-full-v3.1.json) |
-    | Scratch v3 | [Report](reports/after/scratch-scout-full-v3.md) | [Report](reports/after/scratch-trivy-full-v3.json) |
-    | Chainguard v3 | [Report](reports/after/chainguard-scout-full-v3.md) | [Report](reports/after/chainguard-trivy-full-v3.json) |
-
+    **Final container vulnerability reports (v3 / v3.1)**
+    - [Single-stage – Docker Scout](https://github.com/UlfAndreasson/chainguard-technical-challenge/blob/solution/reports/after/single-scout-full-v3.md)
+    - [Multi-stage – Docker Scout](https://github.com/UlfAndreasson/chainguard-technical-challenge/blob/solution/reports/after/multi-scout-full-v3.1.md)
+    - [Single-stage – Trivy](https://github.com/UlfAndreasson/chainguard-technical-challenge/blob/solution/reports/after/single-trivy-full-v3.json)
+    - [Multi-stage – Trivy](https://github.com/UlfAndreasson/chainguard-technical-challenge/blob/solution/reports/after/multi-trivy-full-v3.1.json)
+    - [Scratch – Docker Scout](https://github.com/UlfAndreasson/chainguard-technical-challenge/blob/solution/reports/after/scratch-scout-full-v3.md)
+    - [Scratch – Trivy](https://github.com/UlfAndreasson/chainguard-technical-challenge/blob/solution/reports/after/scratch-trivy-full-v3.json)
+    - [Chainguard – Docker Scout](https://github.com/UlfAndreasson/chainguard-technical-challenge/blob/solution/reports/after/chainguard-scout-full-v3.md)
+    - [Chainguard – Trivy](https://github.com/UlfAndreasson/chainguard-technical-challenge/blob/solution/reports/after/chainguard-trivy-full-v3.json)
+ 
     **Key findings and conclusions**
     
     - Multi-stage builds significantly reduce image size and the container attack surface.
