@@ -192,7 +192,7 @@ In this technical challenge I will be ...
     
     No changes were made to the application source code or base image selections during this phase.
     
-    **Final application vulnerability reports**
+    **Final application vulnerability reports (v2.1)**
     
     - [Single-stage – Docker Scout](reports/after/single-scout-app-v2.1.md)
     - [Multi-stage – Docker Scout](reports/after/multi-scout-app-v2.1.md)
