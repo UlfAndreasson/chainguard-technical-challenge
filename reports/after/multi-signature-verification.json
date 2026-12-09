@@ -1,0 +1,2 @@
+
+[{"critical":{"identity":{"docker-reference":"localhost:5001/hello-server@sha256:597af020e490665a74275173e1acc04c6b89be6cc1a1676e36e05928277a0395"},"image":{"docker-manifest-digest":"sha256:597af020e490665a74275173e1acc04c6b89be6cc1a1676e36e05928277a0395"},"type":"https://sigstore.dev/cosign/sign/v1"},"optional":{}}]
