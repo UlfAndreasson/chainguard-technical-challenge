@@ -351,6 +351,23 @@ In this technical challenge I will be ...
 - Vulnerability scan reports (before/after)
 - Documentation of findings and methodology
 
+All deliverables are available in the solution branch.
+
+- Dockerfiles
+  - [Single-stage](Dockerfile.single)
+  - [Multi-stage](Dockerfile.multi)
+  - [Single-stage – OS patched](Dockerfile.single-v3)
+  - [Multi-stage – OS patched](Dockerfile.multi-v3)
+  - [Scratch](Dockerfile.scratch)
+  - [Chainguard](Dockerfile.chainguard)
+
+- Vulnerability scan reports
+  - [Before remediation](reports/before/)
+  - [After remediation](reports/after/)
+
+- [Documentation of findings and methodology](Solution.md)
+- [Deployment validation report](reports/after/deployment-validation.txt)
+
 ---
 
 ## Bonus Tasks (Optional)
