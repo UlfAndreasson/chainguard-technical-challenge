@@ -319,8 +319,32 @@ In this technical challenge I will be ...
     Zero reported vulnerabilities does not guarantee that an image is secure. Continuous scanning, regular rebuilding and secure deployment practices remain necessary.
 
 **4. Deployment**
-- Run as a standalone container
-- Validate deployment is functional
+- Run as a standalone container and validate deployment is functional
+
+    All four final container images were deployed as standalone containers using Docker. Each container was exposed on a separate local port to validate functionality independently.
+    
+    I used:
+    - `docker run` to deploy the containers.
+    - `docker ps` to verify container status.
+    - `curl` to validate HTTP response and application functionality.
+    - `docker inspect` to verify runtime user configuration.
+    
+    | Validation | Single v3 | Multi v3.1 | Scratch v3 | Chainguard v3 |
+    |---|---|---|---|---|
+    | Host port | 8091 | 8092 | 8093 | 8094 |
+    | Container status | Running | Running | Running | Running |
+    | HTTP status | 200 OK | 200 OK | 200 OK | 200 OK |
+    | Application response | Pass | Pass | Pass | Pass |
+    | Runtime user | Root | 65532 | 65532 | 65532 |
+    | Docker Scout findings | 237 | 49 | 0 | 0 |
+    | Trivy findings | 2,278 | 204 | 0 | 0 |
+    
+    All four deployments returned the expected "Hello World!" response, confirming that the application remains functional after dependency remediation and base image optimisation.
+    
+    The multi-stage, Scratch and Chainguard containers also run as non-root users, providing an additional security improvement.
+  
+    - [Deployment validation report](reports/after/deployment-validation.txt)
+
 
 ### Deliverables
 - All Dockerfiles
