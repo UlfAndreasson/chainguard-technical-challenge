@@ -71,7 +71,7 @@ hello-server:chainguard-v1   cfdea92e84e7       18.8MB         6.53MB
 **2. Security Analysis**
 - Scan both containers with a CVE scanner
 
-  I used both Docker Scout as well as trivy to identify container and application vulnerabilities, complemented by Govulncheck to analyse Go specific vulnerabilities.
+  I used both Docker Scout and Trivy to identify container and application vulnerabilities, complemented by Govulncheck to analyse Go specific vulnerabilities.
 
   ### Vulnerability Assessment – Before Remediation
 
@@ -84,12 +84,10 @@ hello-server:chainguard-v1   cfdea92e84e7       18.8MB         6.53MB
   | Unspecified / Unknown | 12 | 44 | 1 | 21 |
   | **Total findings** | **315** | **2,402** | **127** | **320** |
 
-  The differences between Docker Scout and Trivy also highlight the importance of understanding scanner coverage, vulnerability databases and severity classifications.
+  The differences between different scanners are to highlight the importance of understanding scanner coverage, vulnerability databases and severity classifications.
 
   Also, both scanners show a significant reduction in reported vulnerabilities when moving from a single-stage to a multi-stage build. This demonstrates that optimising the container build reduces the attack surface but does not necessarily address vulnerabilities per se.
   
-  Trivy reports a reduction in OS-related findings from 2,337 to 255, while 65 Go-related findings remain unchanged.
-
 - Document all vulnerabilities found
 
   All identified vulnerabilities, regardless of severity, are in the following reports:
@@ -102,7 +100,6 @@ hello-server:chainguard-v1   cfdea92e84e7       18.8MB         6.53MB
 
   Both images report 10 critical vulnerabilities, demonstrating that a multi-stage build alone is not sufficient. Further analysis and dependency remediation are required.
 
-
   | Metric | Single-stage | Multi-stage | Reduction |
   |---|---:|---:|---:|
   | Image size | 1,627 MB | 154 MB | 90.5% |
@@ -114,10 +111,31 @@ hello-server:chainguard-v1   cfdea92e84e7       18.8MB         6.53MB
   | Unspecified CVEs | 12 | 1 | 91.7% |
   | **Total CVEs** | **315** | **127** | **59.7%** |
 
-  The multi-stage build significantly reduces the image size, installed packages and reported vulnerabilities.
-
-  However, all 10 critical vulnerabilities remain, demonstrating that optimizing the container build
-  alone is not sufficient. Application dependencies also need to be addressed.
+  **Container architecture**
+  
+  The multi-stage build reduces image size by approximately 90% and the number of detected packages by 53%. Docker Scout reports a 59.7% reduction in vulnerability findings, while Trivy reports a reduction of 86.7%. The main reason for this reduction is the removal of unnecessary build tools, development libraries and other packages from the runtime image.
+  
+  **OS vs. application vulnerabilities**
+  
+  Trivy reports a reduction in OS-related findings from 2,337 to 255. However, the same 65 Go-related findings remain in both images. In the single-stage image, packages such as linux-libc-dev, binutils and curl-related libraries account for approximately 66% of the OS-related findings. Within the application, golang.org/x/net and golang.org/x/crypto account for 56 of the 65 reported findings.
+  
+  This demonstrates that reducing the container attack surface and patching application dependencies are two separate but complementary activities.
+  
+  **Scanner comparison**
+  
+  Docker Scout and Trivy report significantly different vulnerability counts, even when scanning the same container images. These differences can be attributed to vulnerability databases, package identification, reporting granularity and severity classification. For example, CVE-2024-45337 is classified as Critical by Docker Scout but High by Trivy. This highlights the importance of understanding how scanners identify and classify vulnerabilities rather than relying solely on the total number of reported findings.
+  
+  **Remediation priorities**
+  
+  Based on the findings, the next steps are to:
+  
+  - Analyse the reachability of vulnerable Go functions.
+  - Update vulnerable application dependencies.
+  - Evaluate alternative or more secure base images.
+  - Rebuild and rescan both container images.
+  - Validate that the application remains functional.
+  
+  The objective is to reduce both the attack surface and the actual security risk, rather than simply achieving a lower CVE count.
 
 
 **3. Remediation**
