@@ -4,17 +4,15 @@ In this technical challenge I will be
 
 ## Environment Setup
 
-### 1. Spin up a Linux VM
+### 1. Clone the Repository
+
+### 2. Spin up a Linux VM
 
 I choose to run Docker Desktop on/in my macbook   
 
-### 2. Install Container Engine
+### 3. Install Container Engine
 
 I install golang:1-bookworm as the app is written in Go and has the following Debian 12 plus Go SDK, compiler, necessary build tools, system libraries and other tools for managing Go dependencies
-
-### 3. Clone the Repository
-
----
 
 ## Container Security Fundamentals
 
