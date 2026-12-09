@@ -1,6 +1,6 @@
 # RESPONSE: Chainguard Solutions Engineer Technical Challenge
 
-In this technical challenge I will be 
+In this technical challenge I will be ...
 
 ## Environment Setup
 
