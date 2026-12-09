@@ -57,6 +57,14 @@ EXPOSE 8080
 ENTRYPOINT ["/hello-server"]
 ```
 
+```
+docker images hello-server
+IMAGE                        ID             DISK USAGE   CONTENT SIZE   EXTRA
+hello-server:chainguard-v1   cfdea92e84e7       18.8MB         6.53MB
+hello-server:multi-v1        88781fab8367        154MB         34.6MB
+hello-server:single-v1       9dcdc95aa64c       1.63GB          375MB
+```
+
 **2. Security Analysis**
 - Scan both containers with a CVE scanner
 - Document all vulnerabilities found
