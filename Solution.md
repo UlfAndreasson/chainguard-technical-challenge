@@ -87,7 +87,21 @@ hello-server:chainguard-v1   cfdea92e84e7       18.8MB         6.53MB
   The differences between different scanners are to highlight the importance of understanding scanner coverage, vulnerability databases and severity classifications.
 
   Also, both scanners show a significant reduction in reported vulnerabilities when moving from a single-stage to a multi-stage build. This demonstrates that optimising the container build reduces the attack surface but does not necessarily address vulnerabilities per se.
+
+  ### Application Vulnerability Reachability Analysis
+
+  To complement Docker Scout and Trivy, I used Govulncheck to perform a deeper analysis of the Go application and its dependencies.
   
+  Govulncheck identified:
+  
+  - 11 vulnerabilities in functions reachable from the application.
+  - 8 additional vulnerabilities in imported packages.
+  - 43 additional vulnerabilities in required modules.
+  
+  All 11 reachable vulnerabilities originate from golang.org/x/net.
+  
+  This provides an additional dimension to vulnerability management by distinguishing between vulnerable components being present and vulnerable functions being reachable from the application. While all identified vulnerabilities should be evaluated, reachability analysis helps prioritise remediation based on potential exposure rather than vulnerability counts alone.
+
 - Document all vulnerabilities found
 
   All identified vulnerabilities, regardless of severity, are in the following reports:
