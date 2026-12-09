@@ -1,4 +1,4 @@
-# SOLUTION BREIF: Chainguard Solutions Engineer Technical Challenge
+# SOLUTION: Chainguard Solutions Engineer Technical Challenge
 
 In this technical challenge I will be ...
 
