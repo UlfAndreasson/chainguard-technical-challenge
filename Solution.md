@@ -219,37 +219,37 @@ In this technical challenge I will be ...
       
 - Update or optimize base images as needed
 
-      After addressing the application vulnerabilities, I focused on reducing the remaining OS-related vulnerabilities.
-      I evaluated three different approaches:
-  
-      | Approach | Base image | Dockerfile |
-      |---|---|---|
-      | Traditional OS patching | Debian | [Single-stage](Dockerfile.single-v3) |
-      | Traditional OS patching | Debian Slim | [Multi-stage](Dockerfile.multi-v3) |
-      | Minimal runtime | Scratch | [Scratch](Dockerfile.scratch) |
-      | Hardened runtime | Chainguard Static | [Chainguard](Dockerfile.chainguard) |
-  
-      **Traditional OS patching**
-  
-      I used Debian's native package management tools to install available security updates:
-  
-      - `apt-get update` – Update package information.
-      - `apt-get upgrade -y` – Install available updates.
-      - `rm -rf /var/lib/apt/lists/*` – Remove unnecessary package metadata.
-  
-      An initial attempt to patch the multi-stage image showed no improvement because the updates were applied to the builder rather than the runtime stage. This was corrected in v3.1.
-  
-      **Minimal runtime – Scratch**
-  
-      Since the Go application is statically compiled, it can run without a traditional Linux distribution.
-  
-      Scratch removes all unnecessary OS packages but requires additional components, such as CA certificates, to be managed manually when needed.
-  
-      **Hardened runtime – Chainguard**
-  
-      Chainguard Static provides a minimal, maintained runtime based on Wolfi, including CA certificates and a non-root user.
-  
-      All approaches use the same patched application dependencies, allowing me to evaluate the impact of base image optimisation separately.
+    After addressing the application vulnerabilities, I focused on reducing the remaining OS-related vulnerabilities.
+    I evaluated three different approaches:
+    
+    | Approach | Base image | Dockerfile |
+    |---|---|---|
+    | Traditional OS patching | Debian | [Single-stage](Dockerfile.single-v3) |
+    | Traditional OS patching | Debian Slim | [Multi-stage](Dockerfile.multi-v3) |
+    | Minimal runtime | Scratch | [Scratch](Dockerfile.scratch) |
+    | Hardened runtime | Chainguard Static | [Chainguard](Dockerfile.chainguard) |
+    
+    **Traditional OS patching**
+    
+    I used Debian's native package management tools to install available security updates:
+    
+    - `apt-get update` – Update package information.
+    - `apt-get upgrade -y` – Install available updates.
+    - `rm -rf /var/lib/apt/lists/*` – Remove unnecessary package metadata.
+    
+    An initial attempt to patch the multi-stage image showed no improvement because the updates were applied to the builder rather than the runtime stage. This was corrected in v3.1.
+    
+    **Minimal runtime – Scratch**
+    
+    Since the Go application is statically compiled, it can run without a traditional Linux distribution.
+    
+    Scratch removes all unnecessary OS packages but requires additional components, such as CA certificates, to be managed manually when needed.
+    
+    **Hardened runtime – Chainguard**
+    
+    Chainguard Static provides a minimal, maintained runtime based on Wolfi, including CA certificates and a non-root user.
+    
+    All approaches use the same patched application dependencies, allowing me to evaluate the impact of base image optimisation separately.
         
 - Rescan and document improvements
   
