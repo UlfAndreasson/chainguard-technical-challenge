@@ -9,23 +9,7 @@ In this technical challenge I will be ...
 ### 2. Spin up a Linux VM
 ### 3. Install Container Engine
 
-  I run Docker Desktop on/in my Macbook and focus on the task not infrasturcture 
-
-  I chose to use Docker Desktop on my MacBook instead of setting up a separate Linux VM. Thsi allowes me to focus on container security and remediation rather than infrastructure setup.
-
-  #### Comments on Tool selection
-    
-  | Tool | Purpose | Why I chose it | Alternatives considered |
-  |---|---|---|---|
-  | Docker Desktop | Container engine | Runs containers in a lightweight Linux VM, which meets the Linux VM requirement without a separately managed VM. Includes Docker Scout and supports Kind. | Podman, Rancher |
-  | Docker Scout | CVE scanning, SBOM | Built into the Docker CLI. One tool for both vulnerability scanning and SPDX SBOM generation. | Syft |
-  | Trivy | CVE scanning | Open source and widely used in CI/CD pipelines. Reports OS and language findings separately, with JSON output for comparison. | Grype |
-  | govulncheck | Go vulnerability analysis | The Go team's official tool, based on the Go vulnerability database. Its call-graph analysis shows which vulnerabilities the code can actually reach, which I used to prioritise remediation. | – |
-  | Cosign | Image signing and verification | Sigstore project and de facto standard for signing OCI images. Signatures are stored in the registry next to the image, and both key-based and keyless signing are supported. | |
-  | Distribution (registry:3) | Local OCI registry | Reference OCI registry implementation that runs as a single container. |  |
-  | Kind | Local Kubernetes cluster | Runs Kubernetes nodes as Docker containers. Lightweight, quick to create and remove, and easy to connect to a local registry. | minikube |
-  
-  Using two image scanners with different vulnerability databases was deliberate: the differences between their results are part of the analysis, not noise.
+  I chose to use Docker Desktop on my MacBook instead of setting up a separate Linux VM. It also runs containers in a lightweight Linux VM, which meets the Linux VM requirement without a separately managed VM. It also includes Docker Scout and supports Kind for running k8.	I did consider Podman, Rancher but picked Docker Desktop as I am more familiar with it, and it allow me to focus on the challange, container security and remediation rather than infrastructure setup.
 
 ## Container Security Fundamentals
 
@@ -83,8 +67,10 @@ In this technical challenge I will be ...
 **2. Security Analysis**
 - Scan both containers with a CVE scanner
 
-    I used both Docker Scout and Trivy to identify container and application vulnerabilities, complemented by Govulncheck to analyse Go specific vulnerabilities.
+    I used both Docker Scout and Trivy to identify container and application vulnerabilities, complemented by Govulncheck to analyse Go specific vulnerabilities. Mainly because it is built into the Docker CLI. It is in essence one tool for both vulnerability scanning and SPDX SBOM generation. Trivy, I intially used it due to it is Open source and widely used in CI/CD pipelines. It reports OS and language findings separately, with JSON/TXT output for comparison.
   
+  Using two image scanners with different vulnerability databases was deliberate: the differences between their results are part of the analysis, not noise.
+
     #### Vulnerability Assessment – Before Remediation (Scout and Trivy)
   
     | Severity | Single Scout | Single Trivy | Multi Scout | Multi Trivy |
@@ -102,8 +88,8 @@ In this technical challenge I will be ...
   
     #### Application Vulnerability Reachability Analysis (Govulncheck)
   
-    To complement Docker Scout and Trivy, I used Govulncheck to perform a deeper analysis of the Go application and its dependencies. Since both containers use the same source code and application dependencies, the analysis is relevant to both images. This is also supported by Trivy identifying the same 65 Go-related findings in both images.
-    
+    To complement Docker Scout and Trivy, I used Govulncheck, the Go team's official tool, to perform a deeper analysis of the Go application and its dependencies. Since both containers use the same source code and application dependencies, the analysis is relevant to both images. This is also supported by Trivy identifying the same 65 Go-related findings in both images.
+   
     Govulncheck identified:
     
     - 11 vulnerabilities in functions reachable from the application.
@@ -410,7 +396,7 @@ I deployed a local OCI registry using Distribution (registry:3), accessible thro
 
 **Sign container images and verify signatures**
 
-I used Cosign v3.1.6 to generate a signing key pair, sign both container images and verify their signatures. Both images were signed using their SHA256 digests rather than mutable image tags.
+I used Cosign (the de facto standard for signing OCI images) to generate a signing key pair, sign both container images and verify their signatures. Both images were signed using their SHA256 digests rather than mutable image tags.
 
 | Validation | Single v3 | Multi v3.1 |
 |---|---|---|
@@ -436,7 +422,9 @@ For this local lab, I used key-based signing without requiring public transparen
 
 **Deploy a local Kubernetes cluster**
 
-I used Kind to deploy a local Kubernetes v1.37.0 cluster within Docker Desktop. The local registry was connected to the Kind network, allowing Kubernetes to retrieve images directly from the registry.
+Kind (Kubernetes IN Docker) is an open-source tool for running local k8 clusters using Docker containers as "nodes." As such I used Kind to deploy a local Kubernetes cluster within Docker Desktop as opposed to minikube or others. Kind is lightweight, quick to create and remove, and easy to connect to a local registry. 
+
+The local registry was connected to the Kind network, allowing Kubernetes to retrieve images directly from the registry. For the Local OCI registry I used Distribution (registry:3) which is the reference OCI registry implementation that runs as a single container. 
 
 **Create Kubernetes manifests and deploy the application**
 
