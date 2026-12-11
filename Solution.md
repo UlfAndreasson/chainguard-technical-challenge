@@ -5,7 +5,6 @@ In this technical challenge, I explored different approaches to container securi
 ## Environment Setup
 
 ### 1. Clone the Repository
-
 ### 2. Spin up a Linux VM
 ### 3. Install Container Engine
 
