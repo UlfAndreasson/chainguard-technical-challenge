@@ -67,10 +67,10 @@ In this technical challenge I will be ...
 **2. Security Analysis**
 - Scan both containers with a CVE scanner
 
-    I used both Docker Scout and Trivy to identify container and application vulnerabilities, complemented by Govulncheck to analyse Go specific vulnerabilities. Mainly because it is built into the Docker CLI. It is in essence one tool for both vulnerability scanning and SPDX SBOM generation. Trivy, I intially used it due to it is Open source and widely used in CI/CD pipelines. It reports OS and language findings separately, with JSON/TXT output for comparison.
-  
-  Using two image scanners with different vulnerability databases was deliberate: the differences between their results are part of the analysis, not noise.
+    I decided to use both Docker Scout and Trivy to identify container and application vulnerabilities, complemented by Govulncheck to analyse Go specific vulnerabilities. Scout, mainly because it is built into the Docker CLI. It is in essence one tool for both vulnerability scanning and SPDX SBOM generation. Trivy, a OSS and widely used scanner of CI/CD pipelines, scanns for both OS and language findings, with JSON/TXT output for comparison. Using two image scanners with different vulnerability databases was deliberate: the differences between their results are part of the analysis, not noise.
 
+  That said, out of curiosity, I also did a third scan using Grype and further explore the differences between vulnerability scanners. Grype reported 1,452 findings in the original single-stage image and 258 in the multi-stage image. After remediation, these numbers were reduced to 1,375 and 189 respectively. Interestingly, Grype reported significantly more Critical findings in the single-stage image than Docker Scout and Trivy. However, all three scanners confirmed the same overall trend and reported zero vulnerabilities in both the Scratch and Chainguard Static images. This highlights the importance of understanding scanner coverage, vulnerability matching, severity classification and reporting methodology rather than relying solely on vulnerability counts.
+    
     #### Vulnerability Assessment – Before Remediation (Scout and Trivy)
   
     | Severity | Single Scout | Single Trivy | Multi Scout | Multi Trivy |
