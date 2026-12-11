@@ -1,6 +1,6 @@
 # SOLUTION: Chainguard Solutions Engineer Technical Challenge
 
-In this technical challenge I will be ...
+In this technical challenge, I explored different approaches to container security, vulnerability management and software supply chain security. Objective was to understand the technical and operational trade-offs between traditional and minimal container images.
 
 ## Environment Setup
 
@@ -9,7 +9,7 @@ In this technical challenge I will be ...
 ### 2. Spin up a Linux VM
 ### 3. Install Container Engine
 
-  I chose to use Docker Desktop on my MacBook instead of setting up a separate Linux VM. It also runs containers in a lightweight Linux VM, which meets the Linux VM requirement without a separately managed VM. It also includes Docker Scout and supports Kind for running k8.	I did consider Podman, Rancher but picked Docker Desktop as I am more familiar with it, and it allow me to focus on the challange, container security and remediation rather than infrastructure setup.
+  I chose to use Docker Desktop on my MacBook instead of setting up a separate Linux VM. It also runs containers in a lightweight Linux VM, which meets the Linux VM requirement without a separately managed VM. It also includes Docker Scout and supports Kind for running k8.	I did consider Podman, Rancher but picked Docker Desktop as I am more familiar with it, and it allowed me to focus on the challenge, container security and remediation rather than infrastructure setup.
 
 ## Container Security Fundamentals
 
@@ -17,7 +17,7 @@ In this technical challenge I will be ...
 
 ### Requirements
 
-  I install golang:1-bookworm as the app is written in Go and has the following Debian plus SDK, build tools, system libraries and other tools for managing Go dependencies
+  I selected golang:1-bookworm as the app is written in Go and has the following Debian plus SDK, build tools, system libraries and other tools for managing Go dependencies
 
 **1. Containerization**
 - Create a single-stage Dockerfile
@@ -64,12 +64,14 @@ In this technical challenge I will be ...
   hello-server:chainguard-v1   cfdea92e84e7       18.8MB         6.53MB
   ```
 
+  I also built an initial Chainguard image out of curiosity, but will return to minimal runtime images later in the remediation phase.
+
 **2. Security Analysis**
 - Scan both containers with a CVE scanner
 
-    I decided to use both Docker Scout and Trivy to identify container and application vulnerabilities, complemented by Govulncheck to analyse Go specific vulnerabilities. Scout, mainly because it is built into the Docker CLI. It is in essence one tool for both vulnerability scanning and SPDX SBOM generation. Trivy, a OSS and widely used scanner of CI/CD pipelines, scanns for both OS and language findings, with JSON/TXT output for comparison. Using two image scanners with different vulnerability databases was deliberate: the differences between their results are part of the analysis, not noise.
+    I decided to use both Docker Scout and Trivy to identify container and application vulnerabilities, complemented by Govulncheck to analyse Go specific vulnerabilities. Scout, mainly because it is built into the Docker CLI. It is in essence one tool for both vulnerability scanning and SPDX SBOM generation. Trivy, a OSS and widely used scanner of CI/CD pipelines, scans for both OS and language findings, with JSON/TXT output for comparison. Using two image scanners with different vulnerability databases was deliberate: the differences between their results are part of the analysis, not noise.
 
-  That said, out of curiosity, I also did a third scan using Grype and further explore the differences between vulnerability scanners. Grype reported 1,452 findings in the original single-stage image and 258 in the multi-stage image. After remediation, these numbers were reduced to 1,375 and 189 respectively. Interestingly, Grype reported significantly more Critical findings in the single-stage image than Docker Scout and Trivy. However, all three scanners confirmed the same overall trend and reported zero vulnerabilities in both the Scratch and Chainguard Static images. This highlights the importance of understanding scanner coverage, vulnerability matching, severity classification and reporting methodology rather than relying solely on vulnerability counts.
+  That said, out of curiosity, I also did a third scan using Grype to further explore the differences between vulnerability scanners. To keep this focused, I have not included the detailed Grype reports. Grype reported 1,452 findings in the original single-stage image and 258 in the multi-stage image. After remediation, these numbers were reduced to 1,375 and 189 respectively. Interestingly, Grype reported significantly more Critical findings in the single-stage image than Docker Scout and Trivy. However, all three scanners confirmed the same overall trend and reported zero vulnerabilities in both the Scratch and Chainguard Static images. This highlights the importance of understanding scanner coverage, vulnerability matching, severity classification and reporting methodology rather than relying solely on vulnerability counts.
     
     #### Vulnerability Assessment – Before Remediation (Scout and Trivy)
   
@@ -111,7 +113,7 @@ In this technical challenge I will be ...
 
 - Compare results between both approaches
 
-    Both images report 10 critical vulnerabilities, demonstrating that a multi-stage build alone is not sufficient. Further analysis and dependency remediation are required.
+    Docker Scout reports 10 critical vulnerabilities in both images, demonstrating that a multi-stage build alone is not sufficient. Further analysis and dependency remediation are required.
 
     | Metric | Single-stage | Multi-stage | Reduction |
     |---|---:|---:|---:|
@@ -465,7 +467,7 @@ In a production environment, I would also implement registry authentication, TLS
 
 ### Note on the usage of AI
 
-As part of this challenge, I used AI tools (chatGPT & Claude), to support my research, explore different technical approaches, troubleshoot issues and assist with documentation.
+As part of this challenge, I used AI tools (ChatGPT & Claude), to support my research, explore different technical approaches, troubleshoot issues and assist with documentation.
 
 I see AI as a valuable tool in modern Solutions Engineering, helping accelerate learning, problem-solving and technical validation. However, it does not replace the need to understand the underlying technologies, evaluate the results and make informed technical decisions.
 
